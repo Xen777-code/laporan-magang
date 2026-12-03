@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta
+      name="description"
+      content="Laporan kegiatan magang industri Kelompok 3 XI RPL 1 SMK Negeri 20 Jakarta di Biro OSDM, Sekretariat Jenderal Kementerian Kesehatan RI: profil instansi, jurnal harian, dokumentasi, dan profil tim."
+    />
+    <meta name="author" content="Kelompok 3 XI RPL 1 SMK Negeri 20 Jakarta" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Laporan Magang Industri — Biro OSDM Kemenkes RI" />
+    <meta
+      property="og:description"
+      content="Dokumentasi magang industri di Biro OSDM, Sekretariat Jenderal Kementerian Kesehatan RI, 1 Oktober – 30 November 2026."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Pasang tema sebelum React dimuat supaya tidak ada kedipan warna.
+      (function () {
+        try {
+          var saved = localStorage.getItem('laporan-magang-theme')
+          var light = saved === 'light'
+          document.documentElement.classList.toggle('light', light)
+          document.documentElement.classList.toggle('dark', !light)
+          document.documentElement.dataset.theme = light ? 'light' : 'dark'
+          document.documentElement.style.colorScheme = light ? 'light' : 'dark'
+        } catch (error) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+
+    <title>Laporan Magang Industri — Biro OSDM Kemenkes RI</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

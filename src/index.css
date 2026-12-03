@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* Tailwind v4 hanya memindai file yang berisi class. */
+@source "../index.html";
+@source "./**/*.{js,jsx}";
+
+/* =========================================================
+   TEMA WARNA
+   Semua warna & intensitas glow diatur dari variabel di sini.
+   ========================================================= */
+:root {
+  --bg: #050505;
+  --bg-soft: #0b0b0c;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-strong: rgba(255, 255, 255, 0.07);
+  --text: #f5f5f5;
+  --text-muted: #a3a3a3;
+  --text-dim: #8a8a8a;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --glow: 255, 255, 255;
+  --glow-soft: 0 0 18px rgba(var(--glow), 0.12);
+  --glow-med: 0 0 28px rgba(var(--glow), 0.2), 0 0 70px rgba(var(--glow), 0.07);
+  --glow-text: 0 0 22px rgba(var(--glow), 0.35);
+  --hero-fade: #050505;
+}
+
+html.light {
+  --bg: #f4f2ed;
+  --bg-soft: #ffffff;
+  --surface: rgba(0, 0, 0, 0.035);
+  --surface-strong: rgba(0, 0, 0, 0.06);
+  --text: #111111;
+  --text-muted: #55524d;
+  --text-dim: #6a665f;
+  --line: rgba(0, 0, 0, 0.14);
+  --line-strong: rgba(0, 0, 0, 0.3);
+  --glow: 255, 255, 255;
+  --glow-soft: 0 0 18px rgba(0, 0, 0, 0.06);
+  --glow-med: 0 0 30px rgba(0, 0, 0, 0.08);
+  --glow-text: 0 0 18px rgba(0, 0, 0, 0.12);
+  --hero-fade: #f4f2ed;
+}
+
+@theme {
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-dim: var(--text-dim);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --font-display: "Space Grotesk", "Poppins", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(255, 255, 255, 0.85);
+    color: #000;
+  }
+
+  html.light ::selection {
+    background: #111;
+    color: #fff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  /* Scrollbar tipis agar sesuai tema gelap */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 999px; }
+  html.light ::-webkit-scrollbar-thumb { background: #c9c4bb; }
+}
+
+@layer components {
+  /* Efek glow putih yang dipakai berulang */
+  .glow-text {
+    text-shadow: var(--glow-text);
+  }
+
+  .glow-box {
+    box-shadow: var(--glow-med);
+  }
+
+  .glow-line {
+    box-shadow: 0 0 12px rgba(var(--glow), 0.25);
+  }
+
+  .glass {
+    background: linear-gradient(160deg, var(--surface-strong), var(--surface));
+    border: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+  }
+
+  .section-shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1200px;
+    padding-inline: 1.25rem;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Hormati preferensi pengguna yang tidak ingin animasi */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
